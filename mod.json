@@ -1,0 +1,79 @@
+{
+    "geode": "6.0.0-beta.2",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
+    },
+    "id": "axiom.cursed-attempts",
+    "name": "Cursed Attempts",
+    "version": "v1.0.0",
+    "developer": "Axiom",
+    "description": "pick a card, ruin your attempt, repeat",
+    "tags": [
+        "gameplay",
+        "joke"
+    ],
+    "settings": {
+        "enabled": {
+            "name": "Enabled",
+            "description": "show curse cards when entering classic levels",
+            "type": "bool",
+            "default": true
+        },
+        "guess-mode": {
+            "name": "Guess Mode",
+            "description": "pick first, find out what u got afterwards",
+            "type": "bool",
+            "default": false
+        },
+        "mini": {
+            "name": "Mini Mode",
+            "description": "ur mini now. start the attempt small, size portals can still change u back",
+            "type": "bool",
+            "default": true
+        },
+        "release": {
+            "name": "Release to Jump",
+            "description": "let go to jump buddy. releasing presses jump, pressing lets go",
+            "type": "bool",
+            "default": true
+        },
+        "tunnel": {
+            "name": "Dark Edges",
+            "description": "peripheral vision sold separately. black edges fade into a clear center",
+            "type": "bool",
+            "default": true
+        },
+        "opacity": {
+            "name": "Transparent Icon",
+            "description": "rolls a random opacity from 1% to 65% for ur icon",
+            "type": "bool",
+            "default": true
+        },
+        "mirror": {
+            "name": "Mirrored View",
+            "description": "something looks backwards. flips the gameplay view horizontally",
+            "type": "bool",
+            "default": true
+        },
+        "rock": {
+            "name": "Rocking Screen",
+            "description": "the screen wont sit still. gently rocks the gameplay view side to side",
+            "type": "bool",
+            "default": true
+        },
+        "blackout": {
+            "name": "Blackouts",
+            "description": "forgot to pay the electricity bill. blacks out gameplay every 4 seconds",
+            "type": "bool",
+            "default": true
+        }
+    },
+    "resources": {
+        "files": [
+            "resources/*.png"
+        ]
+    }
+}
