@@ -229,7 +229,9 @@ public:
 
 class $modify(CursedPlayLayer, PlayLayer) {
     struct Fields {
+        PlayLayer* owner = nullptr;
         bool active = false;
+        bool quitting = false;
         bool ready = false;
         bool musicStarted = false;
         bool pressed[2] = {false, false};
@@ -240,6 +242,13 @@ class $modify(CursedPlayLayer, PlayLayer) {
         CCNode* effects = nullptr;
         CCLabelBMFont* name = nullptr;
         CCLayerColor* blackout = nullptr;
+
+        ~Fields() {
+            if (owner && challenge == owner) {
+                challenge = nullptr;
+                selecting = false;
+            }
+        }
     };
     bool init(GJGameLevel* level, bool skip) {
         m_fields->active = Mod::get()->getSettingValue<bool>("enabled") && !level->isPlatformer() && !skip;
@@ -254,6 +263,7 @@ class $modify(CursedPlayLayer, PlayLayer) {
             level = copy;
         }
         if (m_fields->active) {
+            m_fields->owner = this;
             challenge = this;
             selecting = true;
             activeCurse = -1;
@@ -406,6 +416,12 @@ class $modify(CursedPlayLayer, PlayLayer) {
         if (m_fields->active && selecting) return;
         PlayLayer::pauseGame(unfocused);
     }
+    void resume() {
+        PlayLayer::resume();
+        if (!m_fields->active || selecting || activeCurse != 1) return;
+        GJBaseGameLayer::handleButton(true, 1, true);
+        GJBaseGameLayer::handleButton(false, 1, true);
+    }
     void postUpdate(float dt) {
         PlayLayer::postUpdate(dt);
         if (!m_fields->active || selecting) return;
@@ -428,18 +444,26 @@ class $modify(CursedPlayLayer, PlayLayer) {
         FLAlertLayer::create("curse defeated", fmt::format("{}\n{}\n{} cursed attempts", m_level->m_levelName, activeCurse < 0 ? "curses disabled" : curses[activeCurse].name, m_fields->attempts), "GG")->show();
         onQuit();
     }
+    void onQuit() {
+        m_fields->quitting = true;
+        PlayLayer::onQuit();
+    }
     void onExit() {
-        if (m_fields->active) {
+        bool endingChallenge = m_fields->quitting && challenge == this;
+        if (endingChallenge) {
             if (m_fields->cards) m_fields->cards->removeFromParentAndCleanup(true);
             m_fields->cards = nullptr;
             clearCurse();
-        }
 #if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS)
-        PlatformToolbox::showCursor();
-        PlatformToolbox::toggleLockCursor(false);
+            PlatformToolbox::showCursor();
+            PlatformToolbox::toggleLockCursor(false);
 #endif
+        }
         PlayLayer::onExit();
-        if (challenge == this) { challenge = nullptr; selecting = false; }
+        if (endingChallenge && challenge == this) {
+            challenge = nullptr;
+            selecting = false;
+        }
     }
 };
 
